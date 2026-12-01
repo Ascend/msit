@@ -24,7 +24,7 @@ MindStudio Inference Tools（MindStudio昇腾推理工具链，msIT），为用�
     **昇腾性能分析工具**：基于采集的性能数据进行分析，提供昇腾设备性能瓶颈快速识别能力。
 
 - [**msInsight（MindStudio Insight）**](https://gitcode.com/Ascend/msinsight/blob/master/docs/zh/user_guide/overview.md)<br>
-    **MindStudio Insight可视化工具**：支持系统级、算子级、服务化等多场景多维度性能分析，深度剖析性能数据，帮助开发者完成性能诊断。
+    **可视化工具**：支持系统级、算子级、服务化等多场景多维度性能分析，深度剖析性能数据，帮助开发者完成性能诊断。
 
 - [**msModeling (MindStudio Modeling)**](https://gitcode.com/Ascend/msmodeling/blob/master/README.md)<br>
     **昇腾 AI 模型性能建模与仿真工具**：专为昇腾 AI 处理器打造的神经网络推理性能仿真与分析框架，提供单模型性能仿真、服务级吞吐优化、服务化参数自动寻优与可视化分析能力，帮助开发者在无物理硬件或部署前期预测模型性能、识别瓶颈并优化配置。
