@@ -1,0 +1,29 @@
+# -------------------------------------------------------------------------
+# 版权合规/CI 检查的仓库目录类型文件配置
+# 参考：https://www.openlibing.com/manageCenter/helpCenterSetting?id=246
+# 目的：将以下空文件加入屏蔽扫描（版权合规不计入扫描）
+# -------------------------------------------------------------------------
+project: Ascend/msit
+version: "1.0"
+
+files:
+  - path: "./msit/__init__.py"
+    type: packaging
+  - path: "./msit/components/analyze/model_evaluation/data/map_conf/__init__.py"
+    type: packaging
+  - path: "./msit/components/expert_load_balancing/elb/algorithm/__init__.py"
+    type: packaging
+  - path: "./msit/components/expert_load_balancing/elb/algorithm_runner/__init__.py"
+    type: packaging
+  - path: "./msit/components/expert_load_balancing/elb/data_loader/__init__.py"
+    type: packaging
+  - path: "./msit/components/profile/__init__.py"
+    type: packaging
+  - path: "./msit/components/profile/msit_prof/__init__.py"
+    type: packaging
+  - path: "./msit/components/tensor_view/__init__.py"
+    type: packaging
+  - path: "./msit/components/tensor_view/ait_tensor_view/__init__.py"
+    type: packaging
+  - path: "./msprechecker/msprechecker/__init__.py"
+    type: packaging
