@@ -27,3 +27,7 @@ files:
     type: packaging
   - path: "./msprechecker/msprechecker/__init__.py"
     type: packaging
+  - path: "./msprechecker/tests/test_torch_cxx_abi.py"
+    type: test
+  - path: "./test/run_ut.sh"
+    type: test
