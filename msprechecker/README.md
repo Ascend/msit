@@ -151,17 +151,17 @@ msprechecker <subcommand> [options]
 
 | 参数 | 可选/必选 | 说明 |
 | :--- | :--- | :--- |
-| --scene | 可选 | 指定部署场景。格式：`<framework>,<deploy-mode>[,<npu_type>,<npu_count>,<arch>,<model_type>]`。例如：`mindie,pd_mix` 或 `vllm,ep,A2,8,arm`。用于辅助工具识别框架、部署模式、硬件等信息。默认值：`None` |
-| --mies-config-path | 可选 (MindIE PD混部) | MindIE PD混部场景的配置文件路径，通常为 `/usr/local/Ascend/mindie/latest/mindie-service/conf/config.json`。默认值：`None` |
-| --config-parent-dir | 可选 (PD分离) | PD分离场景下，包含所有需修改的 `conf/*.json` 和 `deployments/*.yaml` 配置文件的父目录路径（通常名为 `kubernetes_deploy_scripts`）。需与 `--scene pd_disaggregation` 或 `--scene pd_disaggregation_single_container` 联用。默认值：`None` |
-| --user-config-path | 可选 (大EP场景) | 大EP场景下的 `user_config.json` 文件路径。默认值：`None` |
-| --mindie-env-path | 可选 (大EP场景) | 大 EP 场景下的 `mindie_env.json` 文件路径。默认值：`None` |
-| --rank-table-path | 可选 | 指定 rank table 文件路径，用于触发 NPU 间网络连通性测试及相关配置检查。默认值：`None` |
-| --weight-dir | 可选 | 指定模型权重目录路径，用于检查该目录下的 `config.json` 配置文件。默认值：`None` |
-| --hardware | 可选 | 启用 CPU 和 NPU 硬件压测，检测是否存在算力异常的核或卡。默认值：`None` |
-| --threshold | 可选 | 硬件压测的筛选阈值，取值范围 `[0-100]` 闭区间，单位为百分比。当某个核/卡的计算时间超过平均值的比例大于此阈值时，被标记为异常。默认值：20 |
-| --custom-config-path | 可选 | 用户自定义检查规则文件的路径 (YAML 格式)。默认值：`None` |
-| -l, --severity-level | 可选 | 控制输出信息的严重级别。可选值：`low`(显示所有)、`medium`(显示WARNING和NOK)、`high`(仅显示NOK)。默认值：`low` |
+| --scene | 可选 | 指定部署场景。格式：`<framework>,<deploy-mode>`，单段形式（仅`<framework>`）等价于`deploy-mode`取`default`。`framework`：`vllm`、`mindie`;`deploy-mode`:`ep`、`pd_mix`、`pd_mix_dsr1`、`pd_disaggregation`、`pd_disaggregation_single_container`、`default`。例如：`vllm,ep`、`mindie,pd_mix`。默认值：`None`。 |
+| --mies-config-path | 可选 (MindIE PD混部) | MindIE PD混部场景的配置文件路径，通常为 `/usr/local/Ascend/mindie/latest/mindie-service/conf/config.json`。默认值：`None`。 |
+| --config-parent-dir | 可选 (PD分离) | PD分离场景下，包含所有需修改的 `conf/*.json` 和 `deployments/*.yaml` 配置文件的父目录路径（通常名为 `kubernetes_deploy_scripts`）。需与 `--scene pd_disaggregation` 或 `--scene pd_disaggregation_single_container` 联用。默认值：`None`。 |
+| --user-config-path | 可选 (大EP场景) | 大EP场景下的 `user_config.json` 文件路径。默认值：`None`。 |
+| --mindie-env-path | 可选 (大EP场景) | 大 EP 场景下的 `mindie_env.json` 文件路径。默认值：`None`。 |
+| --rank-table-path | 可选 | 指定 rank table 文件路径，用于触发 NPU 间网络连通性测试及相关配置检查。默认值：`None`。 |
+| --weight-dir | 可选 | 指定模型权重目录路径，用于检查该目录下的 `config.json` 配置文件。默认值：`None`。 |
+| --hardware | 可选 | 启用 CPU 和 NPU 硬件压测，检测是否存在算力异常的核或卡。默认值：`None`。 |
+| --threshold | 可选 | 硬件压测的筛选阈值，取值范围 `[0-100]` 闭区间，单位为百分比。当某个核/卡的计算时间超过平均值的比例大于此阈值时，被标记为异常。默认值：20。 |
+| --custom-config-path | 可选 | 用户自定义检查规则文件的路径 (YAML 格式)。默认值：`None`。 |
+| -l, --severity-level | 可选 | 控制输出信息的严重级别。可选值：`low`(显示所有)、`medium`(显示WARNING和NOK)、`high`(仅显示NOK)。默认值：`low`。 |
 
 #### dump 子命令主要参数
 
@@ -220,7 +220,7 @@ msprechecker precheck --scene mindie,ep --user-config-path /path/to/user_config.
 运行内置的 MindIE 规则文件，并传入必要的配置文件和上下文变量。
 
 ```bash
-msprechecker run /path/to/msprechecker/preset/mindie.cmate \
+msprechecker run /path/to/msprechecker/presets/mindie.cmate \
   -c mies_config:/usr/local/Ascend/mindie/latest/mindie-service/conf/config.json \
   -C deploy_mode:pd_mix model_type:deepseek npu_type:A2
 ```
@@ -229,7 +229,7 @@ msprechecker run /path/to/msprechecker/preset/mindie.cmate \
 以文本格式查看规则文件的概览、上下文需求和配置定义。
 
 ```bash
-msprechecker inspect /path/to/msprechecker/preset/mindie.cmate
+msprechecker inspect /path/to/msprechecker/presets/mindie.cmate
 ```
 
 **示例5：环境信息落盘**
@@ -260,49 +260,11 @@ msprechecker compare /tmp/baseline.json /tmp/problem_env.json
 
 ## 扩展功能
 
-### 自定义检查项配置 (YAML)
-
-您可以通过 YAML 文件定义自定义的检查规则，并使用 `--custom-config-path` 参数传递给 `precheck` 命令。这允许您对特定环境变量或配置项设置期望值和检查逻辑。
-
-**规则文件示例 (`custom_rules.yaml`):**
-
-```yaml
-MY_CUSTOM_ENV:
-  expected:
-    type: eq
-    value: "expected_value"
-  reason: "自定义环境变量应设置为特定值。"
-  severity: high
-```
-
-目前支持 `eq`/`==`, `lt`/`<`, `le`/`<=`, `gt`/`>`, `ge`/`>=`, `ne`/`!=` 等比较类型。`value` 字段支持四则运算和字段引用（见下文）。
-
-### 字段引用语法
-
-在自定义检查规则中，可以使用 `${}` 语法引用配置文件中其他字段的值，用于定义复杂的关联性检查。
-
-**示例:**
-假设配置文件中有 `{"a": {"b": 10, "c": 20}}`，您可以创建如下规则来检查 `a.b + a.c == 30`：
-
-```yaml
-a:
-  b:
-    expected:
-      type: eq
-      value: 30 - ${.c}  # 相对引用 a.c
-    reason: "a.b 应等于 30 减去 a.c 的值。"
-  c:
-    expected:
-      type: eq
-      value: 30 - ${a.b} # 绝对引用 a.b
-    reason: "a.c 应等于 30 减去 a.b 的值。"
-```
-
 ### 自定义规则引擎 (cmate 文件)
 
 自 2025年12月16日版本起，msprechecker 引入了全新的、功能更强大的规则引擎，通过 `run` 和 `inspect` 子命令进行操作。规则通过 `cmate` 格式的文件定义，支持更复杂的断言逻辑、条件分支、模块化组织和丰富的上下文控制。
 
-* **内置规则**: 工具已将 MindIE 和 vLLM-Ascend 框架的常用检查规则内置在 `msprechecker/preset/` 目录下的 `mindie.cmate` 和 `vllm.cmate` 文件中，用户可以直接使用或作为编写参考。
+* **内置规则**: 工具已将 MindIE 和 vLLM-Ascend 框架的常用检查规则内置在 `msprechecker/presets/` 目录下的 `mindie.cmate` 和 `vllm.cmate` 文件中，用户可以直接使用或作为编写参考。
 * **使用流程**:
     1. **查看规则**：使用 `msprechecker inspect <rule.cmate>` 查看规则文件所需的上下文变量、配置文件和规则描述。
     2. **执行规则**：使用 `msprechecker run <rule.cmate>` 并配合 `-C`（传入上下文）和 `-c`（传入配置文件） 参数来执行检查。
