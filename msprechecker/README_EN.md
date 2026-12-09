@@ -151,17 +151,17 @@ msprechecker <subcommand> [options]
 
 | Parameter | Optional/Required | Description |
 | :--- | :--- | :--- |
-| `--scene` | Optional | Specify the deployment scenario. Format: `<framework>,<deploy-mode>[,<npu_type>,<npu_count>,<arch>,<model_type>]`. For example: `mindie,pd_mix` or `vllm,ep,A2,8,arm`. It is used to help the tool identify information such as the framework, deployment mode, and hardware. Default value: `None` |
-| `--mies-config-path` | Optional (MindIE PD colocation) | Configuration file path for the MindIE PD colocation scenario, typically `/usr/local/Ascend/mindie/latest/mindie-service/conf/config.json`. Default value: `None` |
-| `--config-parent-dir` | Optional (PD separation) | In the PD separation scenario, the parent directory path (usually named `kubernetes_deploy_scripts`) containing all `conf/*.json` and `deployments/*.yaml` configuration files to be modified. It must be used with `--scene pd_disaggregation` or `--scene pd_disaggregation_single_container`. Default value: `None` |
-| `--user-config-path` | Optional (Large EP scenario) | `user_config.json` file path in the Large EP scenario. Default value: `None` |
-| `--mindie-env-path` | Optional (Large EP scenario) | `mindie_env.json` file path in the Large EP scenario. Default value: `None` |
-| `--rank-table-path` | Optional | Specify the rank table file path, used to trigger network connectivity tests between NPUs and related configuration checks. Default value: `None` |
-| `--weight-dir` | Optional | Specify the model weight directory path, used to check the `config.json` configuration file in that directory. Default value: `None` |
-| `--hardware` | Optional | Enable CPU and NPU hardware stress testing to detect cores or devices with abnormal computing power. Default value: `None` |
-| `--threshold` | Optional | The filtering threshold for hardware stress testing, with a value range of [0-100] (closed interval). The unit is percentage. When the ratio of the computation time of a core/device exceeding the average value is greater than this threshold, it is marked as abnormal. Default value: 20 |
-| `--custom-config-path` | Optional | Path to the user-defined check rule file (YAML format). Default value: `None` |
-| `-l`, `--severity-level` | Optional | Control the severity level of output information. Optional values: `low` (show all), `medium` (show WARNING and NOK), `high` (show only NOK). Default value: `low` |
+| `--scene` | Optional | Specify the deployment scenario. Format: `<framework>,<deploy-mode>`, a single-segment form (with only `<framework>`) is equivalent to setting `deploy-mode` to `default`. `framework`: `vllm`, `mindie`; `deploy-mode`: `ep`, `pd_mix`, `pd_mix_dsr1`, `pd_disaggregation`, `pd_disaggregation_single_container`, `default`. For example: `vllm,ep`or`mindie,pd_mix`. Default value: `None`. |
+| `--mies-config-path` | Optional (MindIE PD colocation) | Configuration file path for the MindIE PD colocation scenario, typically `/usr/local/Ascend/mindie/latest/mindie-service/conf/config.json`. Default value: `None`. |
+| `--config-parent-dir` | Optional (PD separation) | In the PD separation scenario, the parent directory path (usually named `kubernetes_deploy_scripts`) containing all `conf/*.json` and `deployments/*.yaml` configuration files to be modified. It must be used with `--scene pd_disaggregation` or `--scene pd_disaggregation_single_container`. Default value: `None`. |
+| `--user-config-path` | Optional (Large EP scenario) | `user_config.json` file path in the Large EP scenario. Default value: `None`. |
+| `--mindie-env-path` | Optional (Large EP scenario) | `mindie_env.json` file path in the Large EP scenario. Default value: `None`. |
+| `--rank-table-path` | Optional | Specify the rank table file path, used to trigger network connectivity tests between NPUs and related configuration checks. Default value: `None`. |
+| `--weight-dir` | Optional | Specify the model weight directory path, used to check the `config.json` configuration file in that directory. Default value: `None`. |
+| `--hardware` | Optional | Enable CPU and NPU hardware stress testing to detect cores or devices with abnormal computing power. Default value: `None`. |
+| `--threshold` | Optional | The filtering threshold for hardware stress testing, with a value range of [0-100] (closed interval). The unit is percentage. When the ratio of the computation time of a core/device exceeding the average value is greater than this threshold, it is marked as abnormal. Default value: 20. |
+| `--custom-config-path` | Optional | Path to the user-defined check rule file (YAML format). Default value: `None`. |
+| `-l`, `--severity-level` | Optional | Control the severity level of output information. Optional values: `low` (show all), `medium` (show WARNING and NOK), `high` (show only NOK). Default value: `low`. |
 
 #### `dump` Subcommand Parameters
 
@@ -220,7 +220,7 @@ msprechecker precheck --scene mindie,ep --user-config-path /path/to/user_config.
 Run the built-in MindIE rule file, and pass in the necessary configuration file and context variables.
 
 ```bash
-msprechecker run /path/to/msprechecker/preset/mindie.cmate \
+msprechecker run /path/to/msprechecker/presets/mindie.cmate \
   -c mies_config:/usr/local/Ascend/mindie/latest/mindie-service/conf/config.json \
   -C deploy_mode:pd_mix model_type:deepseek npu_type:A2
 ```
@@ -229,7 +229,7 @@ msprechecker run /path/to/msprechecker/preset/mindie.cmate \
 View the overview, context requirements, and configuration definitions of a rule file in text format.
 
 ```bash
-msprechecker inspect /path/to/msprechecker/preset/mindie.cmate
+msprechecker inspect /path/to/msprechecker/presets/mindie.cmate
 ```
 
 **Example 5: Environment information dump**
@@ -260,49 +260,11 @@ After the `inspect` command is executed, the metadata, context variables, config
 
 ## Extended Features
 
-### Custom Check Item Configuration (YAML)
-
-You can define custom check rules through a YAML file and pass it to the `precheck` command using the `--custom-config-path` parameter. This allows you to set expected values and check logic for specific environment variables or configuration items.
-
-**Rule File Example (`custom_rules.yaml`):**
-
-```yaml
-MY_CUSTOM_ENV:
-  expected:
-    type: eq
-    value: "expected_value"
-  reason: "The custom environment variable should be set to a specific value."
-  severity: high
-```
-
-Currently, comparison types such as `eq`/`==`, `lt`/`<`, `le`/`<=`, `gt`/`>`, `ge`/`>=`, `ne`/`!=` are supported. The `value` field supports arithmetic operations and field references (see below).
-
-### Field Reference Syntax
-
-In custom check rules, you can use the `${}` syntax to reference the values of other fields in the configuration file, enabling the definition of complex correlation checks.
-
-**Example:**
-Assume the configuration file contains `{"a": {"b": 10, "c": 20}}`. You can create the following rule to check whether `a.b + a.c == 30`:
-
-```yaml
-a:
-  b:
-    expected:
-      type: eq
-      value: 30 - ${.c}  # Relative reference a.c
-    reason: "a.b should equal 30 minus the value of a.c."
-  c:
-    expected:
-      type: eq
-      value: 30 - ${a.b} # Absolute reference a.b
-    reason: "a.c should equal 30 minus the value of a.b."
-```
-
 ### Custom-Rule Engine (`cmate` file)
 
 Starting from version 2025.12.16, msprechecker introduces a new, more powerful rule engine, operated through the `run` and `inspect` subcommands. Rules are defined via files in `cmate` format, supporting more complex assertion logic, conditional branching, modular organization, and rich context control.
 
-- **Built-in rules**: The tool has built-in common check rules for the MindIE and vLLM-Ascend frameworks in the `mindie.cmate` and `vllm.cmate` files under the `msprechecker/preset/` directory. Users can use them directly or as a reference for writing their own.
+- **Built-in rules**: The tool has built-in common check rules for the MindIE and vLLM-Ascend frameworks in the `mindie.cmate` and `vllm.cmate` files under the `msprechecker/presets/` directory. Users can use them directly or as a reference for writing their own.
 - **Usage process**:
     1. **View rules**: Use `msprechecker inspect <rule.cmate>` to view the context variables, configuration files, and rule descriptions required by the rule file.
     2. **Execute rules**: Use `msprechecker run <rule.cmate>` with the `-C` (pass context) and `-c` (pass configuration file) parameters to execute checks.
