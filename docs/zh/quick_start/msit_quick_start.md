@@ -26,7 +26,7 @@ msIT 围绕推理开发的关键阶段，提供以下核心能力：
 
 | 类别 | 工具名称                                                                         | 功能简介                                                 |                                                            快速入门链接                                                            |
 |:--:|:-----------------------------------------------------------------------------|:-----------------------------------------------------|:----------------------------------------------------------------------------------------------------------------------------:|
-| 预检 | **msPrechecker** | **【预检工具】** 支持环境预检、连通性预检及推理过程落盘和比对，帮助用户在部署前发现异常问题。    |                                           [点击查看](../../../msprechecker/README.md#快速入门)                                           |
+| 预检 | **msprechecker** | **【预检工具】** 支持环境预检、连通性预检及推理过程落盘和比对，帮助用户在部署前发现异常问题。    |                                           [点击查看](../../../msprechecker/README.md#快速入门)                                           |
 | 量化 | **msModelSlim**                    | **【模型压缩】** 包含量化和压缩等推理优化技术，支持大语言稠密模型、MoE 模型、多模态模型等。   |          [点击查看](https://gitcode.com/Ascend/msmodelslim/blob/master/docs/zh/quick_start/quantization_quick_start.md)          |
 | 精度 | **msProbe**                            | **【精度调试】** 昇腾全场景精度工具，用于精度调试与问题定位。                    |                          [点击查看](https://gitcode.com/Ascend/msprobe/blob/master/docs/zh/user_guide/dump/atb_data_dump_instruct.md#%E5%BF%AB%E9%80%9F%E5%85%A5%E9%97%A8)                          |
 | 性能 | **msProf**                              | **【模型调优】** 全场景性能调优底座，采集软硬件全栈性能数据，提升设备调优效率。           |               [点击查看](https://gitcode.com/Ascend/msprof/blob/master/docs/zh/quick_start/msprof_quick_start.md)                |
