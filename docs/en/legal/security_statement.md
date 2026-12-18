@@ -52,7 +52,7 @@ For details, see [MindStudio Vulnerability Handling Mechanism Description](vulne
 
 2. The specific ONNX model loading and parsing features depend on the third-party ONNX library. Versions prior to 1.15.0 are vulnerable to out-of-bounds read attacks. Always ensure that any ONNX model you load comes from a trusted source.
 
-3. The tool reads model weights from the drive—typically files you've downloaded from the internet and specified via CLI arguments or configuration files. Using untrusted model weights can introduce unknown security risks. Before passing any model weights to the tool, verify their integrity using methods like SHA256 to ensure they come from a trusted source.
+3. The tool reads model weights from the drive, typically files you have downloaded from the internet and specified via CLI arguments or configuration files. Using untrusted model weights can introduce unknown security risks. Before passing any model weights to the tool, verify their integrity using methods like SHA256 to ensure they come from a trusted source.
 
 ## Build Security
 
@@ -91,7 +91,7 @@ You are advised to run the tool in a secure network environment, for example, be
 | Code Repository| Function| Source Device| Source IP Address| Source Port| Destination Device| Destination IP Address|Destination Port (Listening)| Protocol| Port Description| Port Configuration| Listening Port Configurable (Yes/No)| Authentication Mode| Encryption Mode| Plane| Version| Exceptions| Remarks|
 | ------- | ------- | -------- | ------- | ------- | ------ | ------ | ----- | ---- | ------ | -------- | ------ | -------- | -------- | -------- | -------- | -------- | ----- |
 |msserviceprofiler | vLLM server communication| vLLM server started by msserviceprofiler optimizer| IP address matching the port parameter for the inference service| Fixed port configured based on the customer's requirements on the live network, which corresponds to the `--port` field during service startup. The default value is 8000.| vLLM client| IP address for vLLM client communication| 8000 (default)| HTTP | Starts the inference service in the customer environment through the CLI. If the customer does not specify the port, the default port 8000 is used. Otherwise, start the vLLM service using the port specified by the customer.| N/A  | Yes| N/A| N/A| Data plane| All| None| None|
-|msprechecker | Network connectivity and hardware check (`ping`/`hccn_tool`)| Node where the pre-check tool is located| IP address of the node where the pre-check tool is located| ICMP (`ping`): no port; `hccn_tool`: uses system-reserved ports by default (for example, RDMA ports)| Target host or NIC| Target host/NIC IP address| No ICMP port| ICMP | 1. Ping: tests the network connectivity (ICMP, no port).<br> 2. `hccn_tool`: checks the Ascend NPU NIC status based on the default RDMA/IB port (such as 3225 and 18515).| N/A| No (ICMP)| None| None| Control plane| All| Some commands need to be executed by the `root` user.| 1. The `ping` operation may be blocked by the firewall. 2. `hccn_tool` requires the NPU driver.|
+|msprechecker | Network connectivity and hardware check (`ping`/`hccn_tool`)| Node where the pre-check tool is located| IP address of the node where the pre-check tool is located| ICMP (`ping`): no port. `hccn_tool` uses system-reserved ports by default (for example, RDMA ports)| Target host or NIC| Target host/NIC IP address| No ICMP port| ICMP | 1. Ping: tests the network connectivity (ICMP, no port).<br> 2. `hccn_tool`: checks the Ascend NPU NIC status based on the default RDMA/IB port (such as 3225 and 18515).| N/A| No (ICMP)| None| None| Control plane| All| Some commands need to be executed by the `root` user.| 1. The `ping` operation may be blocked by the firewall. 2. `hccn_tool` requires the NPU driver.|
 
 msserviceprofiler optimizer runs on the server through `MindIE-Service`. `MindIE-Service` uses the following ports:
 
@@ -101,7 +101,7 @@ msserviceprofiler optimizer runs on the server through `MindIE-Service`. `MindIE
 
 3. Inference service EndPoint, which provides a RESTful API for the management-plane service status. The client initiates requests through this EndPoint for querying the inference service status. This EndPoint configuration corresponds to the `metricsPort` field in the `config.json` configuration file. The value ranges from 1024 to 65535. The default value is 1027.
 
-For details, see [MindIE Documentation](https://www.hiascend.com/document/detail/en/mindie/latest/reference/commumatrix/docs/en/user_guide/communication_matrix.md).
+For details, see [MindIE Documentation](https://www.hiascend.com/en-sg/document/detail/en/mindie/latest/reference/commumatrix/docs/en/user_guide/communication_matrix.md).
 
 msserviceprofiler optimizer uses tools such as `aisbench` and `vllm_benchmark` to interact with the MindIE-Service and vLLM serve servers through ports. You need to configure the ports to ensure that the ports match those on the servers.
 

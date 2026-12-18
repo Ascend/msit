@@ -12,7 +12,7 @@ As the unified inference development tool chain of the Ascend platform, it conta
     Data collection tool: builds basic capabilities for Ascend performance optimization in all scenarios and collects CANN and NPU performance data, improving Ascend performance optimization efficiency.
 
 - [**msMonitor (MindStudio Monitor)**](https://gitcode.com/Ascend/msmonitor/blob/master/docs/en/quick_start/msmonitor_quick_start.md)<br>
-    Online monitoring tool: One-stop online monitoring tool, which supports trace data dumping to the drive and online performance data collection and provides performance monitoring and fault locating capabilities in cluster scenarios.
+    Online monitoring tool: one-stop online monitoring tool, which supports trace data dumping to the drive and online performance data collection and provides performance monitoring and fault locating capabilities in cluster scenarios.
 
 - [**msServiceProfiler (MindStudio Service Profiler)**](https://gitcode.com/Ascend/msserviceprofiler/blob/master/docs/en/quick_start/quick_start.md)<br>
     Service-oriented performance optimization tool: It is a service-oriented performance optimization tool with Ascend affinity. It supports request scheduling and model execution visualization, improving service-oriented performance analysis efficiency.
@@ -24,7 +24,7 @@ As the unified inference development tool chain of the Ascend platform, it conta
     Ascend performance analysis tool: Analyzes collected performance data and quickly identifies performance bottlenecks of Ascend devices.
 
 - [**msInsight (MindStudio Insight)**](https://gitcode.com/Ascend/msinsight/blob/master/docs/en/user_guide/overview.md)<br>
-    MindStudio Insight: supports multi-dimensional performance analysis in multiple scenarios, such as system-level, operator-level, and service-oriented, and in-depth performance data analysis, helping developers complete performance diagnosis.
+    Visualization tool: supports multi-dimensional performance analysis in multiple scenarios, such as system-level, operator-level, and service-oriented, and performs in-depth performance data analysis, helping developers complete performance diagnosis.
 
 - [**msModeling (MindStudio Modeling)**](https://gitcode.com/Ascend/msmodeling/blob/master/README.md)<br>
     Ascend AI model performance modeling and simulation tool: Neural network inference performance simulation and analysis framework designed for Ascend AI processors. It provides single-model performance simulation, service-level throughput optimization, service-oriented parameter auto-optimization, and visual analysis capabilities, helping developers predict model performance, identify bottlenecks, and optimize configurations without physical hardware or in the pre-deployment phase.
@@ -41,3 +41,4 @@ As the unified inference development tool chain of the Ascend platform, it conta
 
 - [**msModelSlim (MindStudio ModelSlim)**](https://gitcode.com/Ascend/msmodelslim/blob/master/docs/en/quick_start/quantization_quick_start.md)<br>
     Model compression tool: Ascend model compression tool, an affinity compression tool that aims at acceleration, compression, and Ascend. It includes a series of reasoning optimization technologies such as quantization and compression, and supports large language dense models, MoE models, multi-modal understanding models, and multi-modal generation models.
+    
