@@ -47,6 +47,7 @@ MindStudio Inference Tools（msIT）推理开发工具链，聚焦大模型与�
 | 性能 | [**msInsight**](https://gitcode.com/Ascend/msinsight)                        | **【可视调优】** 可视化性能分析，覆盖系统、算子、服务化等场景，辅助完成性能诊断。          |
 | 性能 | [**msModeling**](https://gitcode.com/Ascend/msmodeling)                       | **【建模仿真】** 神经网络推理性能仿真框架，助力开发者在无硬件或部署前预测性能、识别瓶颈并优化配置。 |
 | 监控 | [**msMonitor**](https://gitcode.com/Ascend/msmonitor)                        | **【在线监控】** 一站式监控，支持落盘与在线采集，面向集群的监测与问题定位。             |
+| 智能体 | [**msAgent**](https://gitcode.com/Ascend/msagent) | **【调试调优】** 在性能调优、精度分析、模型量化、算子优化、文档体验与代码审查等任务中更快定位问题并形成可执行建议。 |
 
 ## 🚀 快速入门
 
