@@ -38,15 +38,16 @@ The inference development toolchain provides the following series of tools:
 | Category | Tool                                                                          | Description                                               |
 |:--:|:-----------------------------------------------------------------------------|:---------------------------------------------------|
 | Precheck | [**msPrechecker**](https://gitcode.com/Ascend/msit/tree/26.2.0/msprechecker) | **[Precheck tool]** Supports environment prechecks, connectivity prechecks, and dumping and comparing inference process data to help users identify issues before deployment.  |
-| Quantization | [**msModelSlim**](https://gitcode.com/Ascend/msmodelslim)                    | **[Model compression]** Provides quantization, compression, and other inference optimization techniques, supporting dense LLMs, MoE models, and multimodal models. |
-| Precision | [**msProbe**](https://gitcode.com/Ascend/msprobe)                            | **[Precision debugging]** A full-scenario precision tool for Ascend, used for precision debugging and issue localization.                  |
-| Performance | [**msProf**](https://gitcode.com/Ascend/msprof)                              | **[Model tuning]** A full-scenario performance tuning foundation that collects full-stack hardware and software performance data to improve device tuning efficiency.    |
-| Performance | [**msprof-analyze**](https://gitcode.com/Ascend/msprof-analyze)              | **[Performance analysis]** Analyzes collected data to quickly identify performance bottlenecks.                   |
-| Performance | [**msServiceProfiler**](https://gitcode.com/Ascend/msserviceprofiler)        | **[Service tuning]** Supports request scheduling and visualization of model execution to improve service performance analysis efficiency.           |
-| Performance | [**msMemScope**](https://gitcode.com/Ascend/msmemscope)                      | **[Memory tuning]** A dedicated memory tuning tool that collects multidimensional memory data for the entire network and supports automatic diagnosis and optimization analysis.        |
-| Performance | [**msInsight**](https://gitcode.com/Ascend/msinsight)                        | **[Visual tuning]** Provides visual performance analysis across system, operator, and service scenarios to assist with performance diagnosis.        |
-| Performance | [**msModeling**](https://gitcode.com/Ascend/msmodeling)                      | **[Modeling and simulation]** A neural network inference performance simulation framework that helps developers predict performance, identify bottlenecks, and optimize configurations when hardware is unavailable or before deployment. |
-| Monitoring | [**msMonitor**](https://gitcode.com/Ascend/msmonitor)                        | **[Online monitoring]** A one-stop monitoring tool that supports both data dumping and online data collection for cluster monitoring and issue localization.           |
+| Quantization | [**msModelSlim**](https://gitcode.com/Ascend/msmodelslim/tree/26.2.0)                    | **[Model compression]** Provides quantization, compression, and other inference optimization techniques, supporting dense LLMs, MoE models, and multimodal models. |
+| Precision | [**msProbe**](https://gitcode.com/Ascend/msprobe/tree/26.2.0)                            | **[Precision debugging]** A full-scenario precision tool for Ascend, used for precision debugging and issue localization.                  |
+| Performance | [**msProf**](https://gitcode.com/Ascend/msprof/tree/26.2.0)                              | **[Model tuning]** A full-scenario performance tuning foundation that collects full-stack hardware and software performance data to improve device tuning efficiency.    |
+| Performance | [**msprof-analyze**](https://gitcode.com/Ascend/msprof-analyze/tree/26.2.0)              | **[Performance analysis]** Analyzes collected data to quickly identify performance bottlenecks.                   |
+| Performance | [**msServiceProfiler**](https://gitcode.com/Ascend/msserviceprofiler/tree/26.2.0)        | **[Service tuning]** Supports request scheduling and visualization of model execution to improve service performance analysis efficiency.           |
+| Performance | [**msMemScope**](https://gitcode.com/Ascend/msmemscope/tree/26.2.0)                      | **[Memory tuning]** A dedicated memory tuning tool that collects multidimensional memory data for the entire network and supports automatic diagnosis and optimization analysis.        |
+| Performance | [**msInsight**](https://gitcode.com/Ascend/msinsight/tree/26.2.0)                        | **[Visual tuning]** Provides visual performance analysis across system, operator, and service scenarios to assist with performance diagnosis.        |
+| Performance | [**msModeling**](https://gitcode.com/Ascend/msmodeling/tree/26.2.0)                      | **[Modeling and simulation]** A neural network inference performance simulation framework that helps developers predict performance, identify bottlenecks, and optimize configurations when hardware is unavailable or before deployment. |
+| Monitoring | [**msMonitor**](https://gitcode.com/Ascend/msmonitor/tree/26.2.0)                        | **[Online monitoring]** A one-stop monitoring tool that supports both data dumping and online data collection for cluster monitoring and issue localization.           |
+| Agent | [**msAgent**](https://gitcode.com/Ascend/msagent/tree/26.2.0) | **[Debugging & Tuning]** Accelerate issue identification and generate actionable suggestions for performance tuning, accuracy analysis, model quantization, operator optimization, documentation experience, and code review. |
 
 ## 🚀 Quick Start
 
@@ -87,5 +88,5 @@ You are welcome to contribute to the community. If you have any questions or sug
 
 ## 🙏 Acknowledgments
 
-This tool is jointly contributed by Huawei Technologies Co., Ltd. and developers.
+This tool is jointly contributed by Huawei Technologies Co., Ltd. and developers.<br>
 Thanks for every PR from the community, and contributions are welcome.

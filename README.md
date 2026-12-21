@@ -38,15 +38,16 @@ MindStudio Inference Tools（msIT）推理开发工具链，聚焦大模型与�
 | 类别 | 工具名称                                                                         | 功能简介                                                 |
 |:--:|:-----------------------------------------------------------------------------|:-----------------------------------------------------|
 | 预检 | [**msPrechecker**](https://gitcode.com/Ascend/msit/tree/26.2.0/msprechecker) | **【预检工具】** 支持环境预检、连通性预检及推理过程落盘和比对，帮助用户在部署前发现异常问题。    |
-| 量化 | [**msModelSlim**](https://gitcode.com/Ascend/msmodelslim)                    | **【模型压缩】** 包含量化和压缩等推理优化技术，支持大语言稠密模型、MoE 模型、多模态模型等。   |
-| 精度 | [**msProbe**](https://gitcode.com/Ascend/msprobe)                            | **【精度调试】** 昇腾全场景精度工具，用于精度调试与问题定位。                    |
-| 性能 | [**msProf**](https://gitcode.com/Ascend/msprof)                              | **【模型调优】** 全场景性能调优底座，采集软硬件全栈性能数据，提升设备调优效率。           |
-| 性能 | [**msprof-analyze**](https://gitcode.com/Ascend/msprof-analyze)              | **【性能分析】** 基于采集数据做性能分析，快速识别性能瓶颈。                     |
-| 性能 | [**msServiceProfiler**](https://gitcode.com/Ascend/msserviceprofiler)        | **【服务调优】** 支持请求调度、模型执行过程可视化，提升服务化性能分析效率。             |
-| 性能 | [**msMemScope**](https://gitcode.com/Ascend/msmemscope)                      | **【内存调优】** 内存调优专用工具：整网级多维度内存采集，支持自动诊断与优化分析。          |
-| 性能 | [**msInsight**](https://gitcode.com/Ascend/msinsight)                        | **【可视调优】** 可视化性能分析，覆盖系统、算子、服务化等场景，辅助完成性能诊断。          |
-| 性能 | [**msModeling**](https://gitcode.com/Ascend/msmodeling)                       | **【建模仿真】** 神经网络推理性能仿真框架，助力开发者在无硬件或部署前预测性能、识别瓶颈并优化配置。 |
-| 监控 | [**msMonitor**](https://gitcode.com/Ascend/msmonitor)                        | **【在线监控】** 一站式监控，支持落盘与在线采集，面向集群的监测与问题定位。             |
+| 量化 | [**msModelSlim**](https://gitcode.com/Ascend/msmodelslim/tree/26.2.0)                    | **【模型压缩】** 包含量化和压缩等推理优化技术，支持大语言稠密模型、MoE 模型、多模态模型等。   |
+| 精度 | [**msProbe**](https://gitcode.com/Ascend/msprobe/tree/26.2.0)                            | **【精度调试】** 昇腾全场景精度工具，用于精度调试与问题定位。                    |
+| 性能 | [**msProf**](https://gitcode.com/Ascend/msprof/tree/26.2.0)                              | **【模型调优】** 全场景性能调优底座，采集软硬件全栈性能数据，提升设备调优效率。           |
+| 性能 | [**msprof-analyze**](https://gitcode.com/Ascend/msprof-analyze/tree/26.2.0)              | **【性能分析】** 基于采集数据做性能分析，快速识别性能瓶颈。                     |
+| 性能 | [**msServiceProfiler**](https://gitcode.com/Ascend/msserviceprofiler/tree/26.2.0)        | **【服务调优】** 支持请求调度、模型执行过程可视化，提升服务化性能分析效率。             |
+| 性能 | [**msMemScope**](https://gitcode.com/Ascend/msmemscope/tree/26.2.0)                      | **【内存调优】** 内存调优专用工具：整网级多维度内存采集，支持自动诊断与优化分析。          |
+| 性能 | [**msInsight**](https://gitcode.com/Ascend/msinsight/tree/26.2.0)                        | **【可视调优】** 可视化性能分析，覆盖系统、算子、服务化等场景，辅助完成性能诊断。          |
+| 性能 | [**msModeling**](https://gitcode.com/Ascend/msmodeling/tree/26.2.0)                       | **【建模仿真】** 神经网络推理性能仿真框架，助力开发者在无硬件或部署前预测性能、识别瓶颈并优化配置。 |
+| 监控 | [**msMonitor**](https://gitcode.com/Ascend/msmonitor/tree/26.2.0)                        | **【在线监控】** 一站式监控，支持落盘与在线采集，面向集群的监测与问题定位。             |
+| 智能体 | [**msAgent**](https://gitcode.com/Ascend/msagent/tree/26.2.0) | **【调试调优】** 在性能调优、精度分析、模型量化、算子优化、文档体验与代码审查等任务中更快定位问题并形成可执行建议。 |
 
 ## 🚀 快速入门
 
@@ -87,5 +88,5 @@ MindStudio Inference Tools（msIT）是面向昇腾 AI 平台的开源推理开�
 
 ## 🙏 致谢
 
-本工具由华为技术有限公司与开发者联合贡献。
+本工具由华为技术有限公司与开发者联合贡献。<br>
 感谢来自社区的每一个PR，欢迎贡献。
