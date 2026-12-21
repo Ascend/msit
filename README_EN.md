@@ -29,7 +29,7 @@ English | [简体中文](./README.md)
 
 MindStudio Inference Tools (msIT) is an inference development toolchain that focuses on key challenges in the inference development of LLMs and traditional models. By providing capabilities such as model compression, debugging, and tuning, it efficiently addresses issues such as low inference efficiency and high resource consumption, helping users achieve optimal inference performance.
 
-<img src="./docs/en/figures/readme/msit-fullview.svg" width="1200"/>
+<img src="./docs/en/figures/readme/fullview.svg" width="1200"/>
 
 ## ⚙️ Features
 
@@ -37,16 +37,17 @@ The inference development toolchain provides the following series of tools:
 
 | Category | Tool                                                                          | Description                                               |
 |:--:|:-----------------------------------------------------------------------------|:---------------------------------------------------|
-| Precheck | [**msPrechecker**](https://gitcode.com/Ascend/msit/tree/master/msprechecker) | **[Precheck tool]** Supports environment prechecks, connectivity prechecks, and dumping and comparing inference process data to help users identify issues before deployment.  |
-| Quantization | [**msModelSlim**](https://gitcode.com/Ascend/msmodelslim)                    | **[Model compression]** Provides quantization, compression, and other inference optimization techniques, supporting dense LLMs, MoE models, and multimodal models. |
-| Precision | [**msProbe**](https://gitcode.com/Ascend/msprobe)                            | **[Precision debugging]** Full-scenario precision tool for Ascend, used for precision debugging and issue localization                  |
-| Performance | [**msProf**](https://gitcode.com/Ascend/msprof)                              | **[Model tuning]** Full-scenario performance tuning foundation that collects full-stack hardware and software performance data to improve device tuning efficiency    |
-| Performance | [**msprof-analyze**](https://gitcode.com/Ascend/msprof-analyze)              | **[Performance analysis]** Analyzes collected data to quickly identify performance bottlenecks.                   |
-| Performance | [**msServiceProfiler**](https://gitcode.com/Ascend/msserviceprofiler)        | **[Service tuning]** Supports request scheduling and visualization of model execution to improve service performance analysis efficiency.           |
-| Performance | [**msMemScope**](https://gitcode.com/Ascend/msmemscope)                      | **[Memory tuning]** Dedicated memory tuning tool that collects multidimensional memory data for the entire network and supports automatic diagnosis and optimization analysis        |
-| Performance | [**msInsight**](https://gitcode.com/Ascend/msinsight)                        | **[Visual tuning]** Provides visual performance analysis across system, operator, and service scenarios to assist with performance diagnosis.        |
-| Performance | [**msModeling**](https://gitcode.com/Ascend/msmodeling)                      | **[Modeling and simulation]** Neural network inference performance simulation framework that helps developers predict performance, identify bottlenecks, and optimize configurations when hardware is unavailable or before deployment |
-| Monitoring | [**msMonitor**](https://gitcode.com/Ascend/msmonitor)                        | **[Online monitoring]** One-stop monitoring tool that supports both data dumping and online data collection for cluster monitoring and issue localization           |
+| Precheck | [**msPrechecker**](https://gitcode.com/Ascend/msit/tree/26.3.0/msprechecker) | **[Precheck tool]** Supports environment prechecks, connectivity prechecks, and dumping and comparing inference process data to help users identify issues before deployment.  |
+| Quantization | [**msModelSlim**](https://gitcode.com/Ascend/msmodelslim/tree/26.3.0)                    | **[Model compression]** Provides quantization, compression, and other inference optimization techniques, supporting dense LLMs, MoE models, and multimodal models. |
+| Precision | [**msProbe**](https://gitcode.com/Ascend/msprobe/tree/26.3.0)                            | **[Precision debugging]** Full-scenario precision tool for Ascend, used for precision debugging and issue localization                  |
+| Performance | [**msProf**](https://gitcode.com/Ascend/msprof/tree/26.3.0)                              | **[Model tuning]** Full-scenario performance tuning foundation that collects full-stack hardware and software performance data to improve device tuning efficiency    |
+| Performance | [**msprof-analyze**](https://gitcode.com/Ascend/msprof-analyze/tree/26.3.0)              | **[Performance analysis]** Analyzes collected data to quickly identify performance bottlenecks.                   |
+| Performance | [**msServiceProfiler**](https://gitcode.com/Ascend/msserviceprofiler/tree/26.3.0)        | **[Service tuning]** Supports request scheduling and visualization of model execution to improve service performance analysis efficiency.           |
+| Performance | [**msMemScope**](https://gitcode.com/Ascend/msmemscope/tree/26.3.0)                      | **[Memory tuning]** Dedicated memory tuning tool that collects multidimensional memory data for the entire network and supports automatic diagnosis and optimization analysis        |
+| Performance | [**msInsight**](https://gitcode.com/Ascend/msinsight/tree/26.3.0)                        | **[Visual tuning]** Provides visual performance analysis across system, operator, and service scenarios to assist with performance diagnosis.        |
+| Performance | [**msModeling**](https://gitcode.com/Ascend/msmodeling/tree/26.3.0)                      | **[Modeling and simulation]** Neural network inference performance simulation framework that helps developers predict performance, identify bottlenecks, and optimize configurations when hardware is unavailable or before deployment |
+| Monitoring | [**msMonitor**](https://gitcode.com/Ascend/msmonitor/tree/26.3.0)                        | **[Online monitoring]** One-stop monitoring tool that supports both data dumping and online data collection for cluster monitoring and issue localization           |
+| Agent | [**msAgent**](https://gitcode.com/Ascend/msagent/tree/26.3.0) | **[Debugging & Tuning]** Accelerate issue identification and generate actionable suggestions for performance tuning, accuracy analysis, model quantization, operator optimization, documentation experience, and code review. |
 
 ## 🚀 Quick Start
 
@@ -69,13 +70,13 @@ To make it easier to access information in the documentation, we provide several
 
 ## 🛠️ Contribution Guide
 
-You are welcome to contribute to the project. For details, see the [Contribution Guide](https://gitcode.com/Ascend/msit/blob/master/docs/en/contributing/contributing_guide.md).
+You are welcome to contribute to the project. For details, see the [Contribution Guide](https://gitcode.com/Ascend/msit/blob/26.3.0/docs/en/contributing/contributing_guide.md).
 
 ## ⚖️ Related Information
  
-🔹 [License Statement](https://gitcode.com/Ascend/msit/blob/master/docs/en/legal/license_notice.md)     
-🔹 [msIT Security Statement](https://gitcode.com/Ascend/msit/blob/master/docs/en/legal/security_statement.md)     
-🔹 [Disclaimer](https://gitcode.com/Ascend/msit/blob/master/docs/en/legal/disclaimer.md)     
+🔹 [License Statement](https://gitcode.com/Ascend/msit/blob/26.3.0/docs/en/legal/license_notice.md)     
+🔹 [msIT Security Statement](https://gitcode.com/Ascend/msit/blob/26.3.0/docs/en/legal/security_statement.md)     
+🔹 [Disclaimer](https://gitcode.com/Ascend/msit/blob/26.3.0/docs/en/legal/disclaimer.md)     
 
 ## 🤝 Suggestions and Feedback
 
@@ -83,7 +84,7 @@ You are welcome to contribute to the community. If you have any questions or sug
 
 |                                                                         Live Interaction (WeChat Group)                                                                          |                                                                               Official Updates (Official Account)                                                                                | In-Depth Support (Assistant/Forum)                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                 |
 |:----------------------------------------------------------------------------------------------------------------------------------------------------------:|:----------------------------------------------------------------------------------------------------------------------------------------------------------------------:|:--------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
-| <img src="https://raw.gitcode.com/Ascend/docs/files/master/common/Writing_Template/figures/qr_code_wechat_work.png" width="120"><br><sub>*Scan the QR code to join the technical discussion group*</sub> | <img src="https://raw.gitcode.com/Ascend/docs/files/master/common/Writing_Template/figures/qr_code_wechat_official_account.png" width="120"><br><sub>*Scan the QR code to follow the official account*</sub> | Scan the QR codes to join the group and follow the official account, providing the fastest way to connect with MindStudio users and developers:<br> **Ask questions quickly:** Discuss technical issues with community members in real time<br>**Stay up to date:** Get notifications about version releases and feature updates as soon as they are available<br> **Share experience:** Exchange best practices and hands-on experience with developers  <br> <br> **More support channels**: 👉 Ascend Assistant: [![WeChat](https://img.shields.io/badge/WeChat-07C160?style=flat-square&logo=wechat&logoColor=white)](https://gitcode.com/Ascend/msit/blob/master/docs/zh/figures/readme/xiaozhushou.png) 👉 Ascend Forum: [![Website](https://img.shields.io/badge/Website-%231e37ff?style=flat-square&logo=RSS&logoColor=white)](https://www.hiascend.com/forum/)  |
+| <img src="https://raw.gitcode.com/Ascend/docs/files/master/common/Writing_Template/figures/qr_code_wechat_work.png" width="120"><br><sub>*Scan the QR code to join the technical discussion group*</sub> | <img src="https://raw.gitcode.com/Ascend/docs/files/master/common/Writing_Template/figures/qr_code_wechat_official_account.png" width="120"><br><sub>*Scan the QR code to follow the official account*</sub> | Scan the QR codes to join the group and follow the official account, providing the fastest way to connect with MindStudio users and developers:<br> **Ask questions quickly:** Discuss technical issues with community members in real time<br>**Stay up to date:** Get notifications about version releases and feature updates as soon as they are available<br> **Share experience:** Exchange best practices and hands-on experience with developers  <br> <br> **More support channels**: 👉 Ascend Assistant: [![WeChat](https://img.shields.io/badge/WeChat-07C160?style=flat-square&logo=wechat&logoColor=white)](https://gitcode.com/Ascend/msit/blob/26.3.0/docs/en/figures/readme/xiaozhushou.png) 👉 Ascend Forum: [![Website](https://img.shields.io/badge/Website-%231e37ff?style=flat-square&logo=RSS&logoColor=white)](https://www.hiascend.com/forum/)  |
 
 ## 🙏 Acknowledgments
 
