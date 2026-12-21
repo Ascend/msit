@@ -29,7 +29,7 @@ English | [简体中文](./README.md)
 
 MindStudio Inference Tools (msIT) is an inference development toolchain that focuses on key challenges in the inference development of LLMs and traditional models. By providing capabilities such as model compression, debugging, and tuning, it efficiently addresses issues such as low inference efficiency and high resource consumption, helping users achieve optimal inference performance.
 
-<img src="./docs/en/figures/readme/msit-fullview.svg" width="1200"/>
+<img src="./docs/en/figures/readme/fullview.svg" alt="msIT toolchain overview: precheck, quantization, precision, performance and monitoring tools" width="1200"/>
 
 ## ⚙️ Features
 
@@ -47,6 +47,7 @@ The inference development toolchain provides the following series of tools:
 | Performance | [**msInsight**](https://gitcode.com/Ascend/msinsight)                        | **[Visual tuning]** Provides visual performance analysis across system, operator, and service scenarios to assist with performance diagnosis.        |
 | Performance | [**msModeling**](https://gitcode.com/Ascend/msmodeling)                      | **[Modeling and simulation]** A neural network inference performance simulation framework that helps developers predict performance, identify bottlenecks, and optimize configurations when hardware is unavailable or before deployment. |
 | Monitoring | [**msMonitor**](https://gitcode.com/Ascend/msmonitor)                        | **[Online monitoring]** A one-stop monitoring tool that supports both data dumping and online data collection for cluster monitoring and issue localization.           |
+| Agent | [**msAgent**](https://gitcode.com/Ascend/msagent) | **[Debugging & Tuning]** Accelerate issue identification and generate actionable suggestions for performance tuning, accuracy analysis, model quantization, operator optimization, documentation experience, and code review. |
 
 ## 🚀 Quick Start
 
