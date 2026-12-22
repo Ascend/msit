@@ -34,21 +34,26 @@ class Evaluator:
     OPS = {
         # 一元运算符
         'not': (7, operator.not_),  # 最高优先级
-        
         # 算术运算符
-        '**': (6, operator.pow),    # 右结合
-        '*': (5, operator.mul), '/': (5, operator.truediv),
-        '//': (5, operator.floordiv), '%': (5, operator.mod),
-        '+': (4, operator.add), '-': (4, operator.sub),
-        
+        '**': (6, operator.pow),  # 右结合
+        '*': (5, operator.mul),
+        '/': (5, operator.truediv),
+        '//': (5, operator.floordiv),
+        '%': (5, operator.mod),
+        '+': (4, operator.add),
+        '-': (4, operator.sub),
         # 比较运算符 (所有同级)
-        '==': (3, operator.eq), '!=': (3, operator.ne),
-        '>': (3, operator.gt), '<': (3, operator.lt),
-        '>=': (3, operator.ge), '<=': (3, operator.le),
-        
+        '==': (3, operator.eq),
+        '!=': (3, operator.ne),
+        '>': (3, operator.gt),
+        '<': (3, operator.lt),
+        '>=': (3, operator.ge),
+        '<=': (3, operator.le),
         # 逻辑/位运算符
-        '&': (2, operator.and_), 'and': (2, and_),
-        '|': (1, operator.or_), 'or': (1, or_)
+        '&': (2, operator.and_),
+        'and': (2, and_),
+        '|': (1, operator.or_),
+        'or': (1, or_),
     }
 
     _TOKEN_REGEX = re.compile(
@@ -62,11 +67,8 @@ class Evaluator:
         r'|(?P<BOOL>\b(?:(?:t|T)rue|(?:f|F)alse)\b)'
         r'|(?P<SKIP>\s+)'
     )
-    
-    _FUNC_MAP = {
-        'float': float, 'int': int,
-        'str': str, 'Version': Version
-    }
+
+    _FUNC_MAP = {'float': float, 'int': int, 'str': str, 'Version': Version}
 
     @classmethod
     def evaluate(cls, expr: str):
@@ -93,6 +95,7 @@ class Evaluator:
         stack = []
         output = []
         nargs = 1
+        nargs_stack = []
 
         for mo in cls._TOKEN_REGEX.finditer(expr):
             kind = mo.lastgroup
@@ -106,11 +109,16 @@ class Evaluator:
             elif kind == "OP":
                 cls._process_op(val, stack, output)
             elif kind == "PARENTHESE":
-                cls._process_parenthese(val, stack, output, nargs)
+                if val == '(' and stack and stack[-1] in cls._FUNC_MAP:
+                    nargs_stack.append(nargs)
+                    nargs = 1
+                closed_func = cls._process_parenthese(val, stack, output, nargs)
+                if closed_func:
+                    nargs = nargs_stack.pop() if nargs_stack else 1
             elif kind == "COMMA":
                 while stack and stack[-1] != '(':
-                    num_func_args += 1
                     output.append(stack.pop())
+                nargs += 1
             elif kind == "NUM":
                 output.append(float(val) if '.' in val else int(val))
             elif kind == "STR":
@@ -118,10 +126,10 @@ class Evaluator:
             elif kind == "NONE":
                 output.append(None)
             elif kind == "BOOL":
-                output.append(val == "true" or val == "True")
+                output.append(val in ("true", "True"))
             else:
                 output.append(val)
-    
+
         while stack:
             if stack[-1] in ('(', ')'):
                 raise ValueError("Mismatched parentheses in expression")
@@ -131,12 +139,12 @@ class Evaluator:
 
     @classmethod
     def _process_parenthese(cls, val, stack, output, nargs):
-        """ 
+        """
         If val is '(', push to stack; otherwise pop all ops in stack between the previous ')'
         """
         if val == '(':
             stack.append(val)
-            return
+            return False
 
         while stack and stack[-1] != '(':
             output.append(stack.pop())
@@ -149,7 +157,8 @@ class Evaluator:
             func = stack.pop()
             fn = cls._FUNC_MAP[func]
             output.append((fn, nargs))
-            nargs = 1
+            return True
+        return False
 
     @classmethod
     def _process_op(cls, op, stack, output):
@@ -160,7 +169,7 @@ class Evaluator:
         """
         prec = cls.OPS[op][0]
         while stack and stack[-1] in cls.OPS and cls.OPS[stack[-1]][0] >= prec:
-            output.append(stack.pop()) # pop last op to output and push itself to stack
+            output.append(stack.pop())  # pop last op to output and push itself to stack
         stack.append(op)
 
     @classmethod
@@ -179,13 +188,13 @@ class Evaluator:
 
                 if len(stack) < nargs:
                     raise ValueError("Not enough args for function")
-                
+
                 args = [stack.pop() for _ in range(nargs)][::-1]
                 stack.append(fn(*args))
 
             elif isinstance(token, Version):
                 stack.append(token)
-            elif token == "not": # unary
+            elif token == "not":  # nosec B105 - logical operator token
                 a = stack.pop()
                 stack.append(cls.OPS[token][1](a))
             elif token in cls.OPS:
