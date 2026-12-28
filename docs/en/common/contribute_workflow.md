@@ -8,7 +8,7 @@ Whether you're an experienced developer or a newcomer to an open source project 
 You can support this project in the following ways:
 
 - **Code Contribution**: Fix known bugs, optimize performance, refactor code, or implement new features. Follow the [1. Contribution Process](#1-contribution-process) and the [2. Code Specifications](#2-code-specifications) when submitting code.
-- **Issue Feedback**: Report bugs through issue, raise function suggestions or questions, or participate in requirement review and solution discussion.
+- **Issue Feedback**: Report bugs through issues, raise function suggestions or questions, or participate in requirement review and solution discussion.
 - **Document Improvement**: Correct document errors, supplement missing content, optimize descriptions, or write examples and tutorials. Follow the [3. Document Specifications](#3-document-specifications).
 - **Quality Assurance**: Supplement or optimize test cases, review Pull Requests, provide constructive suggestions, and assist other contributors in improving code quality.
 - **Community Promotion**: Answer questions, share usage experience, and best practices in the issue/PR, or write blogs, tutorials, and promote projects by publicizing them in technical communities and social media.
@@ -38,7 +38,7 @@ You can support this project in the following ways:
 
 - **Consistent Style**: Comply with the existing coding style of the project and keep consistent with the surrounding code.
 - **Naming Rules**: Class names and structures use big camel case (for example, `DataManager`), and function names use small camel case (for example, `parseData`).
-- **Comment requirements**: Complex logic and public interfaces must be commented out to describe functions, parameters, and return values.
+- **Comment requirements**: Complex logic and public interfaces must be commented to describe functions, parameters, and return values.
 - **Exception handling**: Handle exceptions correctly. Do not swallow exceptions without handling or recording them. RAII is used to obtain resources to ensure exception safety.
 
 ## 3. Document Specifications
@@ -51,8 +51,8 @@ You can support this project in the following ways:
 ## 4. Pull Request Specifications
 
 - **Moderate Volume**: A PR should not be too large. This facilitates the reviewer's understanding and quick feedback.
-- **Single responsibility**: One PR only solves one problem or implements one function, facilitating backtracking and combination.
-- **Timely response**: After receiving the review comments, reply or modify the review comments in a timely manner to avoid blocking the merge process.
+- **Single responsibility**: One PR only solves one problem or implements one function, facilitating traceability and merging.
+- **Timely response**: After receiving the review comments, reply or modify the code in a timely manner to avoid blocking the merge process.
 
 <br>
 

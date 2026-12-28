@@ -16,7 +16,7 @@ You are advised to enable the **address space layout randomization** (ASLR) (lev
 
 ## File Permission Control
 
- 1. When providing input files to the tools, the file owner should match the user running the tool process, and permissions should prevent modification by group or others. By default, tool files written to the drive are created with restrictive permissions that prevent other users from modifying them. You can adjust these permissions after file creation.
+ 1. When providing input files to the tools, the file owner should match the user running the tool process, and permissions should prevent modification by group or others. By default, tool files written to disk are created with restrictive permissions that prevent other users from modifying them. You can adjust these permissions after file creation.
 
  2. Proper permission control is essential during installation and use. For details, see the following table.
 
@@ -48,11 +48,11 @@ For details, see [MindStudio Vulnerability Handling Mechanism Description](vulne
 
 ## Data Security
 
-1. When using the tool, data is loaded from and saved to the drive. Some interfaces (for example, `torch.load`) directly or indirectly use the unsafe `pickle` module, which can introduce security vulnerabilities. For details, see [torch.load](https://pytorch.org/docs/main/generated/torch.load.html#torch.load).
+1. When using the tool, data is loaded from and written to disk. Some interfaces (for example, `torch.load`) directly or indirectly use the unsafe `pickle` module, which can introduce security vulnerabilities. For details, see [torch.load](https://pytorch.org/docs/main/generated/torch.load.html#torch.load).
 
 2. The specific ONNX model loading and parsing features depend on the third-party ONNX library. Versions prior to 1.15.0 are vulnerable to out-of-bounds read attacks. Always ensure that any ONNX model you load comes from a trusted source.
 
-3. The tool reads model weights from the drive, typically files you have downloaded from the internet and specified via CLI arguments or configuration files. Using untrusted model weights can introduce unknown security risks. Before passing any model weights to the tool, verify their integrity using methods like SHA256 to ensure they come from a trusted source.
+3. The tool reads model weights from disk, typically files you have downloaded from the internet and specified via CLI arguments or configuration files. Using untrusted model weights can introduce unknown security risks. Before passing any model weights to the tool, verify their integrity using methods like SHA256 to ensure they come from a trusted source.
 
 ## Build Security
 
@@ -60,7 +60,7 @@ During compilation, tools that support source compilation and installation downl
 
 ## Runtime Security
 
-1. When loading a dataset that exceeds available memory, or when monitoring runs too long and generated data fills the available drive space, the tool may exit unexpectedly.
+1. When loading a dataset that exceeds available memory, or when monitoring runs too long and generated data fills the available disk space, the tool may exit unexpectedly.
 
 2. If the tool encounters an error, it will exit and print error messages. This is expected behavior. To locate the error cause, you are advised to view the log file or collect the result file generated during parsing.
 
