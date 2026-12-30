@@ -78,7 +78,7 @@ First use the `precheck` function to perform a comprehensive check of the target
 - The current tool primarily supports training servers such as Atlas 800I A2, Atlas 800I A3, and Atlas 9000 A2 (G8600).
 - The current tool does not support Ascend 950PR&950DT products in MindIE scenarios.
 - Supports MindIE and vLLM-Ascend (v0.9.1-dev) inference verification.
-- The `dump` function does not currently support save configuration files to disk for multi-node PD separation and single-node PD separation scenarios.
+- The `dump` function does not currently support saving configuration files to disk for multi-node PD separation and single-node PD separation scenarios.
 
 **Security and Permissions**
 
@@ -285,7 +285,7 @@ For detailed syntax and authoring guides for `cmate` files, please refer to the 
 
 2. **Q: What does the `[WARNING]` that appears during `dump` mean?**
 
-    A: This usually occurs because when saving certain information to disk (such as a configuration file), it is skipped due to an unprovided path or a nonexistent file. This does not affect the drive flushing of other information. The final `.json` file generated is still valid, only lacking the data for the corresponding part.
+    A: This usually occurs because when saving certain information to disk (such as a configuration file), it is skipped due to an unprovided path or a nonexistent file. This does not affect saving configuration files to disk. The final `.json` file generated is still valid, only lacking the data for the corresponding part.
 
 3. **Q: In a multi-machine scenario, do I need to run the precheck on every machine?**
 
