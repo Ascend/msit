@@ -12,8 +12,6 @@ msit/components/config/config.ini,https://gitcode.com/Ascend/msit,msit的gitcode
 msit/components/config/config.ini,https://gitcode.com/Ascend/msit/tree/master/msit/components/debug/compare,msit debug compare工具仓库地址
 msit/components/config/config.ini,https://gitcode.com/Ascend/msit/tree/master/msit/components/debug/opcheck,msit debug opcheck工具仓库地址
 msit/components/config/config.ini,https://github.com/nlohmann/json/archive/refs/tags,第三方库nlohmann地址
-msit/components/config/config.ini,https://aisbench.obs.myhuaweicloud.com/packet/ais_bench_infer/0.0.2/ait/,aisbench工具包地址
-msit/components/config/config.ini,https://gitee.com/ascend/tools.git,aisbench工具所在的tools仓地址
 msit/components/config/config.ini,http://mirrors.huaweicloud.com/repository/pypi/simple,PyPI华为云镜像地址
 msit/components/config/config.ini,https://mirrors.huaweicloud.com/repository/pypi/simple,PyPI华为云镜像地址
 msit/components/config/config.ini,https://mirrors.tools.huawei.com/pypi/simple,PyPI镜像地址

@@ -10,8 +10,6 @@
 | 开源软件 | - | msit/components/analyze/setup.py | <https://gitcode.com/Ascend/msit> | msit的gitcode仓地址 |
 | 开源软件 | - | msit/components/config/config.ini | <https://gitcode.com/Ascend/msit> | msit的gitcode仓地址 |
 | 开源软件 | - | msit/components/config/config.ini | <https://github.com/nlohmann/json> | 第三方库nlohmann地址 |
-| 开源软件 | - | msit/components/config/config.ini | <https://aisbench.obs.myhuaweicloud.com/packet/ais_bench_infer/0.0.2/ait/> | aisbench工具包地址 |
-| 开源软件 | - | msit/components/config/config.ini | <https://gitee.com/ascend/tools.git> | aisbench工具所在的tools仓地址 |
 | 开源软件 | - | msit/components/config/config.ini | <http://mirrors.huaweicloud.com/repository/pypi/simple> | PyPI华为云镜像地址 |
 | 开源软件 | - | msit/components/config/config.ini | <https://mirrors.huaweicloud.com/repository/pypi/simple> | PyPI华为云镜像地址 |
 | 开源软件 | - | msit/components/config/config.ini | <https://repo.huaweicloud.com/repository/pypi/simple/> | PyPI镜像地址 |

@@ -2,7 +2,7 @@
 
 ## 简介
 
-MindStudio Inference Tools(msit)作为昇腾统一推理工具，提供一体化开发功能，帮助用户进行模型迁移以及性能与精度的调试调优。目前，该工具包括benchmark、analyze、convert、profile、tensor-view等组件。
+MindStudio Inference Tools(msit)作为昇腾统一推理工具，提供一体化开发功能，帮助用户进行模型迁移以及性能与精度的调试调优。目前，该工具包括 analyze、convert、graph、tensor-view 和 elb 组件。
 
 **注意**
 
@@ -30,7 +30,7 @@ msit <TASK> <SUB_TASK> [OPT] [ARGS]
 
 |参数|说明|
 |-----|-----|
-|TASK|任务类型，当前支持 benchmark、analyze、convert、profile、graph、tensor-view，具体任务介绍可参见 [各组件功能介绍章节](#各组件功能介绍)。<br> 也可通过执行```msit -h```命令查看当前支持的任务列表。|
+|TASK|任务类型，当前支持 analyze、convert、graph、tensor-view 和 elb，具体任务介绍可参见 [各组件功能介绍章节](#各组件功能介绍)。<br> 也可通过执行```msit -h```命令查看当前支持的任务列表。|
 |SUB_TASK| `<TASK>` 下包含的子任务类型，以 `graph` 任务为例，可以通过执行```msit graph -h```命令，查看每个任务支持的子功能列表。|
 |OPT和ARGS|可选项及参数，每个任务下的可选项和参数可能不同。|
 
@@ -43,14 +43,6 @@ msit <TASK> <SUB_TASK> [OPT] [ARGS]
 ### convert
 
 提供将ONNX、TensorFlow、Caffe、MindSpore等框架的模型文件转化为OM类型文件的功能，并支持调优。使用指南请参见[convert用户指南](./docs/convert/README.md)。
-
-### profile
-
-提供性能分析功能，面向OM类型文件（由onnx等文件转换为的离线模型）在昇腾设备上进行模型推理性能分析，提供整网详细的性能数据及相关信息。使用指南请参见[profile用户指南](./docs/profile/README.md)。
-
-### benchmark
-
-针对指定的推理模型运行推理程序，并能够测试推理模型的性能（包括吞吐率、时延），帮助用户评估推理模型的表现。使用指南请参见[benchmark用户指南](./docs/benchmark/README.md)。
 
 ### graph
 
