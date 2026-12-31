@@ -13,11 +13,16 @@
 # MERCHANTABILITY OR FIT FOR A PARTICULAR PURPOSE.
 # See the Mulan PSL v2 for more details.
 # -------------------------------------------------------------------------
-import os
 import argparse
 from abc import abstractmethod
-from components.utils.install import get_entry_points, INSTALL_INFO_MAP, build_extra, \
-                                     install_tools, check_tools, download_comps
+from components.utils.install import (
+    get_entry_points,
+    INSTALL_INFO_MAP,
+    build_extra,
+    install_tools,
+    check_tools,
+    download_comps,
+)
 from components.utils.constants import MIND_STUDIO_LOGO
 
 ALL_SUB_TOOLS = [pkg.get("arg-name") for pkg in INSTALL_INFO_MAP]
@@ -68,7 +73,7 @@ class BaseCommand(AitCommand):
 
         if not self.children:
             return
-        
+
         subparsers = parser.add_subparsers(title="Command")
         # groups, now put it together. not real group
         groups = {"Command": []}
@@ -114,9 +119,13 @@ class LazyEntryPointCommand(AitCommand):
             tasks.append(LazyEntryPointCommand(name, help_info, entry_point))
         return tasks
 
-
     def register_parser(self, parser: argparse.ArgumentParser):
         self.register_parser_lazy(parser)
+
+    def handle(self, args):
+        if isinstance(self.inner_task, BaseCommand):
+            return self.inner_task.handle(args)
+        return None
 
     def register_parser_lazy(self, parser: argparse.ArgumentParser):
         ori_parse_args = parser.parse_known_args
@@ -147,22 +156,14 @@ class AitInstallCommand(BaseCommand):
         )
 
         parser.add_argument(
-            "--find-links", "-f",
+            "--find-links",
+            "-f",
             default=None,
             type=str,
             help="the dir look for archives",
         )
 
-        parser.add_argument(
-            "--no-check",
-            dest="no_check",
-            action='store_true',
-            help="whether check certificate while install benchmark",
-        )
-
     def handle(self, args):
-        if args.no_check:
-            os.environ['NO_CHECK_CERTIFICATE'] = 'true'
         install_tools(args.comp_names, args.find_links)
 
 
@@ -196,7 +197,8 @@ class AitBuildExtraCommand(BaseCommand):
         )
 
         parser.add_argument(
-            "--find-links", "-f",
+            "--find-links",
+            "-f",
             default=None,
             type=str,
             help="the dir look for archives",
@@ -219,7 +221,8 @@ class DownloadCommand(BaseCommand):
         )
 
         parser.add_argument(
-            "--dest", "-d",
+            "--dest",
+            "-d",
             default=None,
             required=True,
             type=str,

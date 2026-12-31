@@ -17,10 +17,6 @@ files:
     type: packaging
   - path: "./msit/components/expert_load_balancing/elb/data_loader/__init__.py"
     type: packaging
-  - path: "./msit/components/profile/__init__.py"
-    type: packaging
-  - path: "./msit/components/profile/msit_prof/__init__.py"
-    type: packaging
   - path: "./msit/components/tensor_view/__init__.py"
     type: packaging
   - path: "./msit/components/tensor_view/ait_tensor_view/__init__.py"

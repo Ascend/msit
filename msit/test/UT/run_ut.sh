@@ -18,7 +18,7 @@
 CUR_DIR=$(dirname $(readlink -f $0))
 COMPONENTS_DIR=${CUR_DIR}/../../components
 TOP_DIR=${COMPONENTS_DIR}/..
-ALL_VALID_TEST_MODULE=(benchmark convert graph profile tensor_view utils llm analyze)
+ALL_VALID_TEST_MODULE=(convert graph tensor_view utils llm analyze)
 
 
 install_packages() {
@@ -45,12 +45,10 @@ install_packages() {
 init_msit_env() {
     export PYTHONPATH=${TOP_DIR}:${PYTHONPATH}
     export PYTHONPATH=${COMPONENTS_DIR}/analyze:${PYTHONPATH}
-    export PYTHONPATH=${COMPONENTS_DIR}/benchmark:${PYTHONPATH}
     export PYTHONPATH=${COMPONENTS_DIR}/convert:${PYTHONPATH}
     export PYTHONPATH=${COMPONENTS_DIR}/expert_load_balancing:${PYTHONPATH}
     export PYTHONPATH=${COMPONENTS_DIR}/graph:${PYTHONPATH}
     export PYTHONPATH=${COMPONENTS_DIR}/llm:${PYTHONPATH}
-    export PYTHONPATH=${COMPONENTS_DIR}/profile:${PYTHONPATH}
     export PYTHONPATH=${COMPONENTS_DIR}/tensor_view:${PYTHONPATH}
 }
 

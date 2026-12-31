@@ -78,17 +78,7 @@ INSTALL_INFO_MAP = [
         "pkg-name": "msit-convert",
         "pkg-path": "convert",
     },
-    {
-        "arg-name": "profile",
-        "pkg-name": "msit-profile",
-        "pkg-path": "profile",
-    },
     {"arg-name": "tensor-view", "pkg-name": "msit-tensor-view", "pkg-path": "tensor_view"},
-    {
-        "arg-name": "benchmark",
-        "pkg-name": "msit-benchmark",
-        "pkg-path": "benchmark",
-    },
     {
         "arg-name": "graph",
         "pkg-name": "msit-graph",
